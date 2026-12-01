@@ -9,4 +9,8 @@ on:
 
 jobs:
   build-apidoc:
+    # The called workflow pushes the docs to a branch. Granted here, else
+    # it fails in repositories with a read-only token by default
+    permissions:
+      contents: write
     uses: NethServer/ns8-github-actions/.github/workflows/build-apidoc.yml@v1
